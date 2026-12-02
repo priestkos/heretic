@@ -39,6 +39,7 @@ dependencies = [
     "pydantic-settings~=2.15",
     "questionary~=2.1",
     "rich~=15.0",
+    "sqlitedict>=2.1.1",
     "tomli-w~=1.2",
     "torch",  # version deliberately unspecified
     "torchvision",  # version deliberately unspecified
@@ -78,6 +79,7 @@ ignore = [
 exclude-newer = "7 days"
 
 [tool.uv.sources]
+sqlitedict = { path = "vendor/sqlitedict" }
 torch = { index = "pytorch" }
 torchvision = { index = "pytorch" }
 
