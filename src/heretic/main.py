@@ -95,6 +95,7 @@ from .reproduce import (
     check_environment,
     collect_reproducibles,
     load_reproduction_information,
+    validate_reproduction_plugins,
 )
 from .system import empty_cache, get_accelerator_info
 from .utils import (
@@ -272,6 +273,7 @@ def run():
         settings = Settings.model_validate_init_only(
             reproduction_information["settings"], settings
         )
+        validate_reproduction_plugins(settings)
 
     if settings.seed is None:
         settings.seed = random.randint(0, 2**32 - 1)

@@ -236,6 +236,15 @@ class Settings(BaseSettings):
         exclude=True,
     )
 
+    trust_reproduction_plugins: bool = Field(
+        default=False,
+        description=(
+            "Allow reproduction files to load external Python plugins. "
+            "Only enable for files whose plugin code you explicitly trust."
+        ),
+        exclude=True,
+    )
+
     dtypes: list[str] = Field(
         default=[
             # In practice, "auto" almost always means bfloat16.
