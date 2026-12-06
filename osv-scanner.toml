@@ -1,0 +1,15 @@
+# Reviewed exceptions for osv-scanner. Each needs a reason and an expiry date.
+
+# sqlitedict 2.1.0 unpickles values read from its SQLite file. No fixed release exists.
+# It is only installed as a dependency of lm-eval, which opens a SqliteDict only when
+# simple_evaluate() is called with use_cache=. Heretic never passes it, and
+# tests/test_lm_eval_cache.py fails if any call does. Re-check when this expires.
+[[IgnoredVulns]]
+id = "GHSA-g4r7-86gm-pgqc"
+ignoreUntil = 2027-03-06
+reason = "sqlitedict cache is never opened: lm-eval use_cache is unused (guarded by tests/test_lm_eval_cache.py)"
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-1939"
+ignoreUntil = 2027-03-06
+reason = "Alias of GHSA-g4r7-86gm-pgqc; see above"
