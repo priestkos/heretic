@@ -71,6 +71,10 @@ chain_of_thought_blocks = [
 # Whether to print additional information that can help with debugging.
 print_debug_information = false
 
+# Reproduction files may select Python plugins. Only the exact built-ins are trusted
+# by default. Set this only if you have reviewed and trust every external plugin.
+trust_reproduction_plugins = false
+
 # List of scorer plugin configs. Each entry is an object
 # { plugin = <plugin>, optimization = <optimization>, instance_name = <optional> }.
 # <optimization> is one of "minimize", "maximize", or "none" (do not optimize).

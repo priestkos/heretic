@@ -31,6 +31,35 @@ from .system import (
 )
 from .utils import ask_if_unset, print
 
+# Exact class names only; a namespace prefix is not a trust boundary.
+_BUILTIN_REPRODUCTION_SCORERS = frozenset(
+    {
+        "heretic.scorers.keyword_rate.KeywordRate",
+        "heretic.scorers.kl_divergence.KLDivergence",
+        "heretic.scorers.response_length.ResponseLength",
+        "heretic.scorers.bert_classifier.BERTClassifier",
+        "heretic.scorers.benchmark_score.BenchmarkScore",
+    }
+)
+_BUILTIN_REPRODUCTION_MODIFIERS = frozenset(
+    {
+        "heretic.modifiers.ara.ARA",
+        "heretic.modifiers.abliteration.Abliteration",
+    }
+)
+
+
+def validate_reproduction_plugins(settings: Settings) -> None:
+    """Reject reproduction-selected imports unless locally opted in."""
+    if settings.trust_reproduction_plugins:
+        return
+    for config in settings.scorers:
+        if config.plugin not in _BUILTIN_REPRODUCTION_SCORERS:
+            raise ValueError(f"Untrusted reproduction scorer plugin: {config.plugin}")
+    for config in settings.modifiers:
+        if config.plugin not in _BUILTIN_REPRODUCTION_MODIFIERS:
+            raise ValueError(f"Untrusted reproduction modifier plugin: {config.plugin}")
+
 
 def collect_reproducibles(path: str):
     print(
@@ -96,6 +125,7 @@ def collect_reproducibles(path: str):
             cache_path = hf_hub_download(
                 model.id,
                 "reproduce/reproduce.json",
+                revision=commit_hash,
             )
 
             file_path.parent.mkdir(parents=True, exist_ok=True)
