@@ -4,10 +4,12 @@
 # It is only installed as a dependency of lm-eval, which opens a SqliteDict only when
 # simple_evaluate() is called with use_cache=. Heretic never passes it, and
 # tests/test_lm_eval_cache.py fails if any call does. Re-check when this expires.
+# The lm_eval console script installed alongside it still accepts --use_cache <path>: never
+# point it at a cache file you did not create.
 [[IgnoredVulns]]
 id = "GHSA-g4r7-86gm-pgqc"
 ignoreUntil = 2027-03-06
-reason = "sqlitedict cache is never opened: lm-eval use_cache is unused (guarded by tests/test_lm_eval_cache.py)"
+reason = "sqlitedict cache is never opened by heretic: lm-eval use_cache is unused (guarded by tests/test_lm_eval_cache.py). Do not run the lm_eval CLI with --use_cache on untrusted files."
 
 [[IgnoredVulns]]
 id = "PYSEC-2026-1939"
